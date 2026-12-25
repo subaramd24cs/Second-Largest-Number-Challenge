@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Second Largest Number Challenge</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <button class="brand" id="brandButton" aria-label="Go to dashboard">
+      <span class="brand-mark">2</span>
+      <span><strong>Second Largest</strong><small>NUMBER CHALLENGE</small></span>
+    </button>
+    <div class="top-actions">
+      <button class="icon-button" id="soundToggle" title="Sound effects" aria-label="Toggle sound effects">🔊</button>
+      <button class="icon-button" id="musicToggle" title="Background music" aria-label="Toggle background music">♫</button>
+      <button class="icon-button" id="themeToggle" title="Toggle theme" aria-label="Toggle dark mode">☾</button>
+    </div>
+  </header>
+
+  <main>
+    <section id="dashboardScreen" class="screen active">
+      <div class="dashboard-layout">
+        <div class="hero-card">
+          <div class="eyebrow">DAILY BRAIN BOOST</div>
+          <h1>Find the hidden<br><span>second largest!</span></h1>
+          <p>Spot it fast, score big, and train your number intuition.</p>
+          <div class="level-picker" aria-label="Choose level">
+            <button class="level-option active" data-level="easy"><b>Easy</b><small>5 numbers • 8 rounds</small></button>
+            <button class="level-option" data-level="hard"><b>Hard</b><small>8–10 numbers • 8 rounds</small></button>
+          </div>
+          <div class="hero-actions">
+            <button id="playButton" class="primary-button">Play Now <span>→</span></button>
+            <button id="howButton" class="secondary-button">How to Play</button>
+          </div>
+        </div>
+        <aside class="stats-card">
+          <h2>Your stats</h2>
+          <div class="stat-grid">
+            <div><span id="totalScore">0</span><small>Total score</small></div>
+            <div><span id="bestScore">0</span><small>Best score</small></div>
+            <div><span id="gamesPlayed">0</span><small>Games played</small></div>
+            <div><span id="currentLevel">Easy</span><small>Current level</small></div>
+          </div>
+          <div class="daily-card"><div><small>DAILY CHALLENGE</small><strong id="dailyTitle">Today's Mix</strong></div><button id="dailyButton">Play</button></div>
+        </aside>
+      </div>
+      <div class="dashboard-bottom">
+        <section class="panel"><div class="panel-heading"><h2>Achievements</h2><span id="badgeCount">0/4</span></div><div id="badges" class="badges"></div></section>
+        <section class="panel"><div class="panel-heading"><h2>Recent scores</h2></div><div id="history" class="history"></div></section>
+      </div>
+    </section>
+
+    <section id="gameScreen" class="screen">
+      <div class="game-shell">
+        <div class="game-header">
+          <button id="backDashboard" class="text-button">← Dashboard</button>
+          <div class="round-pill">Round <b id="roundNumber">1</b>/8</div>
+          <div class="game-header-actions">
+            <button id="pauseButton" class="icon-button" title="Pause">Ⅱ</button>
+            <button id="restartButton" class="icon-button" title="Restart">↻</button>
+          </div>
+        </div>
+        <div class="progress-track"><div id="progressBar"></div></div>
+        <div class="game-card">
+          <div class="game-meta"><span id="gameLevel">EASY LEVEL</span><span>Score: <b id="gameScore">0</b></span></div>
+          <h2>Which number is the <em>second largest?</em></h2>
+          <div id="numberList" class="number-list"></div>
+          <div id="options" class="options"></div>
+          <div id="feedback" class="feedback" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen">
+      <div class="result-card">
+        <div id="resultAnimation" class="result-animation">🏆</div>
+        <div id="confetti" class="confetti"></div>
+        <div id="resultStatus" class="status">YOU WIN!</div>
+        <h1 id="resultTitle">Amazing work!</h1>
+        <p id="resultMessage">You found every second-largest number.</p>
+        <div class="result-score"><span id="resultScore">80</span><small>FINAL SCORE</small></div>
+        <div class="result-stats">
+          <div><b id="correctCount">8</b><small>Correct</small></div>
+          <div><b id="wrongCount">0</b><small>Wrong</small></div>
+          <div><b id="accuracy">100%</b><small>Accuracy</small></div>
+          <div><b id="resultBest">80</b><small>Best score</small></div>
+        </div>
+        <div class="result-actions">
+          <button id="playAgain" class="primary-button">Play Again</button>
+          <button id="resultDashboard" class="secondary-button">Dashboard</button>
+          <button id="levelSelection" class="secondary-button">Level Selection</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="howModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+    <div class="modal-card">
+      <button class="modal-close" data-close="howModal">×</button>
+      <h2 id="howTitle">How to Play</h2>
+      <ol><li>Look at the number list.</li><li>Find the largest number and skip it.</li><li>Choose the next largest number from the options.</li><li>Answer all 8 rounds. Every correct answer adds points.</li></ol>
+      <p><b>Easy:</b> 5 numbers, +10 each<br><b>Hard:</b> 8–10 numbers, +20 each</p>
+    </div>
+  </div>
+  <div id="pauseModal" class="modal" role="dialog" aria-modal="true">
+    <div class="modal-card pause-card"><h2>Paused</h2><p>Take a breather. Your progress is safe.</p><button id="resumeButton" class="primary-button">Resume</button></div>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
